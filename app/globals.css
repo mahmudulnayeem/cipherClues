@@ -13,8 +13,8 @@
   --color-bad: #b03a31;
   --color-bad-soft: #f6d5cf;
   --color-guess: #0f766e;
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-playfair);
+  --font-sans: var(--font-google-sans);
+  --font-display: var(--font-google-sans);
 }
 
 :root {

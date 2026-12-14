@@ -95,14 +95,22 @@ function Header({ puzzle, progress }: { puzzle: Puzzle; progress: Progress }) {
   return (
     <header className="sticky top-0 z-10 -mx-3 mb-3 bg-paper/90 px-3 pt-3 pb-2 backdrop-blur">
       <div className="flex items-center gap-2">
+        {/* Same mark as app/icon.svg (the favicon). */}
+        <svg viewBox="0 0 64 64" className="size-10 shrink-0" aria-hidden>
+          <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="#15803d" stroke="#14532d" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M41 23a12.5 12.5 0 1 0 0 18" fill="none" stroke="#fff" strokeWidth="5.5" strokeLinecap="round" />
+          <circle cx="43" cy="32" r="3.6" fill="#f59e0b" />
+        </svg>
         <div className="min-w-0 flex-1">
-          <h1 className="truncate font-display text-2xl leading-tight font-bold tracking-tight">Cipher Clues</h1>
-          <p className="text-sm text-muted">
-            {title(puzzle)} · <span className="tabular-nums">{clock(progress.elapsed)}</span>
-          </p>
+          <h1 className="sr-only">Cipher Clues</h1>
+          <p className="truncate font-display text-lg leading-tight font-bold">{title(puzzle)}</p>
+          <p className="text-sm text-muted tabular-nums">{clock(progress.elapsed)}</p>
         </div>
-        <p className="rounded-full border border-line bg-card px-3 py-1.5 text-sm font-semibold tabular-nums shadow-sm">
-          <span aria-hidden>🪙 </span>
+        <p className="flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-sm font-semibold tabular-nums shadow-sm">
+          <svg viewBox="0 0 20 20" className="size-4" aria-hidden>
+            <circle cx="10" cy="10" r="9" fill="#f59e0b" stroke="#b45309" strokeWidth="1.5" />
+            <circle cx="10" cy="10" r="5" fill="none" stroke="#b45309" strokeWidth="1.5" />
+          </svg>
           {coins}
           <span className="sr-only"> coins</span>
         </p>
@@ -112,7 +120,9 @@ function Header({ puzzle, progress }: { puzzle: Puzzle; progress: Progress }) {
           aria-label="Settings and levels"
           className="grid size-10 cursor-pointer place-items-center rounded-full border border-line bg-card text-lg shadow-sm transition active:scale-95"
         >
-          ⚙
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
         </button>
       </div>
       <div
